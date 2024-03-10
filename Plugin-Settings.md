@@ -3,7 +3,7 @@ This page describes all of the plugin's settings.
 ### Console Key Shortcut
 
 This setting defines the key that the addon will listen for at runtime to grab focus into the terminal. 
-It is the backtick/backquote/tilde key (`\``) by default.
+It is the backtick/backquote/tilde key by default.
 
 ## Logging 
 ### Logging Quantity
