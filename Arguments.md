@@ -1,4 +1,75 @@
 ## Argument Types
 ### Literal
-### Literal
-### Literal
+
+A Literal Argument is an argument represented by a String literal.
+
+#### Examples
+
+```
+# server players list
+CommandBuilder.new()
+    .Literal("server").Literal("players").Literal("list").Callback(print_player_list)
+.Build()
+```
+
+### Key
+
+A Key Argument is an argument that can be one of a set of String keys.
+The set of possible keys is retrieved from a Callable, provided on initialization.
+
+_**Note:** The set of possible keys is not fixed, the Callable may provide any set/subset arbitrarily._
+
+#### Examples
+```
+CommandBuilder.new()
+    .Literal("time").Literal("weekday").Literal("set").Key("day", get_weekday_names).Callback(set_weekday)
+.Build()
+```
+```
+CommandBuilder.new()
+    .Literal("object")
+    .Key("object_name", get_objects_in_scene) # Even if the objects in the scene changes, 
+                                              # this list will always be updated by repeatedly calling get_objects_in_scene()
+    .Literal("destroy").Callback(destroy_scene_object)
+.Build()
+```
+```
+CommandBuilder.new()
+    .Literal("server").Literal("players")
+    .Key("player_name", get_player_names) # Same here. If get_player_names() doesn't return a player because they quit,
+                                          # the terminal will mirror that update.
+        .Branch()
+            .Literal("kick").Callback(kick_player)
+        .NextBranch()
+            .Literal("ban").Callback(ban_player)
+        .EndBranch()
+.Build()
+```
+
+### Validated
+
+A ValidatedArgument is an argument that is associated with a Callable to determine if a given input is valid.
+It's primary use-case is for numerical arguments.
+
+#### Examples
+```
+CommandBuilder.new().Literal("teleport")
+    .Validated("x-position", is_valid_float, 0) # An optional default value may be provided
+    .Validated("y-position", is_valid_float, 0) 
+    .Validated("z-position", is_valid_float, 0)
+    .Callback(set_player_position)
+.Build()
+```
+
+### Variadic
+
+A VariadicArgument is an argument that represents the command accepting any number of extra arguments at it's end.
+
+#### Examples
+
+```
+# chat say ...
+CommandBuilder.new()
+    .Literal("chat").Literal("say").Variadic()
+.Build()
+```
