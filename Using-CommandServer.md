@@ -25,6 +25,8 @@ func _ready() -> void:
     )
 ```
 
+More information on using the `CommandBuilder` can be found on the [CommandBuilder](https://github.com/20milliliter/command-terminal/wiki/Using-CommandBuilder) page.
+
 ### func run_command(command : String) -> void
 
 This method runs the provided command, and takes appropriate action based on if it is valid or not.
