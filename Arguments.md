@@ -53,8 +53,20 @@ It's primary use-case is for numerical arguments.
 
 #### Examples
 ```
+CommandBuilder.new().Literal("lifeCount").Literal("set")
+    .Validated("lives", is_valid_integer_positive)
+    .Callback(set_player_life_count)
+.Build()
+```
+```
+CommandBuilder.new().Literal("mp").Literal("round").Literal("length")
+    .Validated("seconds", is_valid_float_positive, 60.0) # An optional default value may be provided
+    .Callback(set_multiplayer_round_length)
+.Build()
+```
+```
 CommandBuilder.new().Literal("teleport")
-    .Validated("x-position", is_valid_float, 0) # An optional default value may be provided
+    .Validated("x-position", is_valid_float, 0) 
     .Validated("y-position", is_valid_float, 0) 
     .Validated("z-position", is_valid_float, 0)
     .Callback(set_player_position)
