@@ -1,9 +1,8 @@
-## Argument Types
-### Literal
+## Literal
 
 A Literal Argument is an argument represented by a String literal.
 
-#### Examples
+### Examples
 
 ```
 # server players list
@@ -12,14 +11,14 @@ CommandBuilder.new()
 .Build()
 ```
 
-### Key
+## Key
 
 A Key Argument is an argument that can be one of a set of String keys.
 The set of possible keys is retrieved from a Callable, provided on initialization.
 
 _**Note:** The set of possible keys is not fixed, the Callable may provide any set/subset arbitrarily._
 
-#### Examples
+### Examples
 ```
 CommandBuilder.new()
     .Literal("time").Literal("weekday").Literal("set").Key("day", get_weekday_names).Callback(set_weekday)
@@ -46,12 +45,12 @@ CommandBuilder.new()
 .Build()
 ```
 
-### Validated
+## Validated
 
 A ValidatedArgument is an argument that is associated with a Callable to determine if a given input is valid.
 It's primary use-case is for numerical arguments.
 
-#### Examples
+### Examples
 ```
 CommandBuilder.new().Literal("lifeCount").Literal("set")
     .Validated("lives", is_valid_integer_positive)
@@ -73,11 +72,11 @@ CommandBuilder.new().Literal("teleport")
 .Build()
 ```
 
-### Variadic
+## Variadic
 
 A VariadicArgument is an argument that represents the command accepting any number of extra arguments at it's end.
 
-#### Examples
+### Examples
 
 ```
 # chat say ...
