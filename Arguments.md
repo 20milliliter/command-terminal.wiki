@@ -3,18 +3,18 @@
 A Literal Argument is an argument represented by a String literal.
 
 ### Examples
-```
+```gdscript
 CommandBuilder.new()
     .Literal("time").Literal("set").Literal("day").Callback(set_time_day)
 .Build()
 ```
-```
+```gdscript
 # server players list
 CommandBuilder.new()
     .Literal("server").Literal("players").Literal("list").Callback(print_player_list)
 .Build()
 ```
-```
+```gdscript
 CommandBuilder.new()
     .Literal("ui").Literal("videoplayer")
         .Branch()
@@ -38,12 +38,12 @@ The set of possible keys is retrieved from a Callable, provided on initializatio
 _**Note:** The set of possible keys is not fixed, the Callable may provide any set/subset arbitrarily._
 
 ### Examples
-```
+```gdscript
 CommandBuilder.new()
     .Literal("time").Literal("weekday").Literal("set").Key("day", get_weekday_names).Callback(set_weekday)
 .Build()
 ```
-```
+```gdscript
 CommandBuilder.new()
     .Literal("object")
     .Key("object_name", get_objects_in_scene) # Even if the objects in the scene changes, 
@@ -51,7 +51,7 @@ CommandBuilder.new()
     .Literal("destroy").Callback(destroy_scene_object)
 .Build()
 ```
-```
+```gdscript
 CommandBuilder.new()
     .Literal("server").Literal("players")
     .Key("player_name", get_player_names) # Same here. If get_player_names() doesn't return a player because they quit,
@@ -70,19 +70,19 @@ A ValidatedArgument is an argument that is associated with a Callable to determi
 It's primary use-case is for numerical arguments.
 
 ### Examples
-```
+```gdscript
 CommandBuilder.new().Literal("set").Literal("lifeCount")
     .Validated("lives", is_valid_integer_positive)
     .Callback(set_player_life_count)
 .Build()
 ```
-```
+```gdscript
 CommandBuilder.new().Literal("mp").Literal("round").Literal("length")
     .Validated("seconds", is_valid_float_positive, 60.0) # An optional default value may be provided
     .Callback(set_multiplayer_round_length)
 .Build()
 ```
-```
+```gdscript
 CommandBuilder.new().Literal("teleport")
     .Validated("x-position", is_valid_float, 0) 
     .Validated("y-position", is_valid_float, 0) 
@@ -97,7 +97,7 @@ A VariadicArgument is an argument that represents the command accepting any numb
 
 ### Examples
 
-```
+```gdscript
 # chat say ...
 CommandBuilder.new()
     .Literal("chat").Literal("say").Variadic()
