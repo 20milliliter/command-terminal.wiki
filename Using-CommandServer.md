@@ -1,7 +1,3 @@
-This page outlines what the `CommandServer` is and how to interact with it.
-
-## The CommandServer
-
 The `CommandServer` is an autoload singleton automatically created by the addon when enabled.
 
 It is responsible for all interface between the addon and the rest of the codebase, and has two methods.
