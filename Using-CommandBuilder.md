@@ -1,5 +1,3 @@
-## Using CommandBuilder
-
 The `CommandBuilder` is an included builder for creating `ArgumentGraph`s, which are how the addon internally represents commands.
 
 _**Note**: The naming here is very intentional. While always linear, command structures are not trees, but graphs, due to certain behaviors of branching. More on that in that section._
