@@ -1,3 +1,5 @@
+The following is a list of all Argument types, with examples for each illustrating their use.
+
 ## Literal
 
 A Literal Argument is an argument represented by a String literal.
