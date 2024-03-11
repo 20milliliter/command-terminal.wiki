@@ -6,8 +6,6 @@ The `CommandServer` is an autoload singleton automatically created by the addon 
 
 It is responsible for all interface between the addon and the rest of the codebase.
 
-_**Note:** Eventually, the addon will support the option of not using an autoload singleton._
-
 The `CommandServer` has two main methods.
 
 ### func register_command(command_graph : ArgumentGraph) -> void
