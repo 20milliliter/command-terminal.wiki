@@ -1,4 +1,4 @@
-The following is a list of all Argument types, with examples for each illustrating their use.
+The following is a list of all Argument types, with examples for each illustrating their intended use.
 
 ## Literal
 
