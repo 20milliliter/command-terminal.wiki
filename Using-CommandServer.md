@@ -16,7 +16,7 @@ This method registers a new command to the server. Every command must be registe
 
 Its only argument is an `ArgumentGraph`. `ArgumentGraph`s are how the addon represents commands internally; They are not to be made directly. Instead, use the `CommandBuilder`.
 All of your command registrations should look like this:
-```
+```gdscript
 func _ready() -> void:
     CommandServer.register_command(
         CommandBuilder.new()
@@ -37,20 +37,19 @@ The `CommandBuilder` is an included builder for creating `ArgumentGraph`s, which
 
 _**Note**: The naming here is very intentional. While always linear, command structures are not trees, but graphs, due to certain behaviors of branching. More on that in that section._
 
-Here are all the methods, in three groups:
+All of `CommandBuilder`'s methods are a part of one of three groups:
 
 1. Arguments
- - Literal
- - Key
- - Validated
- - Variadic
 2. Branching
- - Branch
- - NextBranch
- - EndBranch
 3. Meta
- - Callback
- - Optional
- - Build
+
+For arguments, a method exists for each argument type which adds a new argument of that type to the command.
+All argument types with examples are viewable on the [Arguments](https://github.com/20milliliter/command-terminal/wiki/Arguments) page.
+
+Branching and meta methods will be described here.
+
+### Branching
+
+### Meta
 
 ## Commands in Chunks
