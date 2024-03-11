@@ -3,11 +3,27 @@
 A Literal Argument is an argument represented by a String literal.
 
 ### Examples
-
+```
+CommandBuilder.new()
+    .Literal("time").Literal("set").Literal("day").Callback(set_time_day)
+.Build()
+```
 ```
 # server players list
 CommandBuilder.new()
     .Literal("server").Literal("players").Literal("list").Callback(print_player_list)
+.Build()
+```
+```
+CommandBuilder.new()
+    .Literal("ui").Literal("videoplayer")
+        .Branch()
+            .Literal("play").Callback(video_player.play)
+        .NextBranch()
+            .Literal("stop").Callback(video_player.stop)
+        .NextBranch()
+            .Literal("loop").Callback(func() -> void: video_player.loop = !video_player.loop)
+        .EndBranch()
 .Build()
 ```
 
@@ -52,7 +68,7 @@ It's primary use-case is for numerical arguments.
 
 ### Examples
 ```
-CommandBuilder.new().Literal("lifeCount").Literal("set")
+CommandBuilder.new().Literal("set").Literal("lifeCount")
     .Validated("lives", is_valid_integer_positive)
     .Callback(set_player_life_count)
 .Build()
