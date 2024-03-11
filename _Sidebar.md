@@ -1,3 +1,5 @@
-[a](https://github.com/20milliliter/command-terminal/wiki/Arguments)
-[a](https://github.com/20milliliter/command-terminal/wiki/Arguments)
-[a](https://github.com/20milliliter/command-terminal/wiki/Arguments)
+[Getting Started](https://github.com/20milliliter/command-terminal/wiki/Getting-Started)
+[Using CommandServer](https://github.com/20milliliter/command-terminal/wiki/Using-CommandServer)
+[Arguments](https://github.com/20milliliter/command-terminal/wiki/Arguments)
+[Using CommandBuilder](https://github.com/20milliliter/command-terminal/wiki/Using-CommandBuilder)
+[Plugin Settings](https://github.com/20milliliter/command-terminal/wiki/Plugin-Settings)
