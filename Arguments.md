@@ -18,11 +18,11 @@ CommandBuilder.new()
 CommandBuilder.new()
     .Literal("ui").Literal("videoplayer")
         .Branch()
-            .Literal("play").Callback(video_player.play)
+            .Literal("play").Callback(video_player.play) # Callback wants a callable.
         .NextBranch()
-            .Literal("stop").Callback(video_player.stop)
+            .Literal("stop").Callback(video_player.stop) # Could be literally anything
         .NextBranch()
-            .Literal("loop").Callback(func() -> void: video_player.loop = !video_player.loop)
+            .Literal("loop").Callback(func() -> void: video_player.loop = !video_player.loop) # Go ahead, do this. I'm not your mom.
         .EndBranch()
 .Build()
 ```
