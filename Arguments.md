@@ -6,6 +6,7 @@ A Literal Argument is an argument represented by a String literal.
 
 ### Examples
 ```gdscript
+# time set day
 CommandBuilder.new()
     .Literal("time").Literal("set").Literal("day").Callback(set_time_day)
 .Build()
@@ -17,6 +18,7 @@ CommandBuilder.new()
 .Build()
 ```
 ```gdscript
+# ui videoplayer (play|stop|loop)
 CommandBuilder.new()
     .Literal("ui").Literal("videoplayer")
         .Branch()
@@ -41,11 +43,13 @@ _**Note:** The set of possible keys is not fixed, the Callable may provide any s
 
 ### Examples
 ```gdscript
+# time weekday set <day>
 CommandBuilder.new()
     .Literal("time").Literal("weekday").Literal("set").Key("day", get_weekday_names).Callback(set_weekday)
 .Build()
 ```
 ```gdscript
+# object <object_name> destroy
 CommandBuilder.new()
     .Literal("object")
     .Key("object_name", get_objects_in_scene) # Even if the objects in the scene changes, 
@@ -54,6 +58,7 @@ CommandBuilder.new()
 .Build()
 ```
 ```gdscript
+# server players <player_name> (kick|ban)
 CommandBuilder.new()
     .Literal("server").Literal("players")
     .Key("player_name", get_player_names) # Same here. If get_player_names() doesn't return a player because they quit,
@@ -73,18 +78,21 @@ It's primary use-case is for numerical arguments.
 
 ### Examples
 ```gdscript
+# set lifeCount <lives>
 CommandBuilder.new().Literal("set").Literal("lifeCount")
     .Validated("lives", is_valid_integer_positive)
     .Callback(set_player_life_count)
 .Build()
 ```
 ```gdscript
+# mp round length <seconds>
 CommandBuilder.new().Literal("mp").Literal("round").Literal("length")
     .Validated("seconds", is_valid_float_positive, 60.0) # An optional default value may be provided
     .Callback(set_multiplayer_round_length)
 .Build()
 ```
 ```gdscript
+# teleport <x-position> <y-position> <z-position> 
 CommandBuilder.new().Literal("teleport")
     .Validated("x-position", is_valid_float, 0) 
     .Validated("y-position", is_valid_float, 0) 
