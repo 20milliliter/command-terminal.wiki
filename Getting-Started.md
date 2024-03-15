@@ -1,8 +1,9 @@
 ## Getting started with the Command-Terminal addon
-Getting started is very easy, the steps are as follows:
+To use Command-Terminal, follow these steps:
 
 0. Install and enable the addon
-1. Verify plugin settings
-2. Create a `CommandTerminal` control node in your scene
-3. Create a function which implements a command
-4. Register that command with the `CommandServer`
+1. Verify plugin settings 
+2. Create a function which implements a command
+3. Register that command with the `CommandServer`
+4a. Create a `CommandTerminal` control node in your scene
+4b. Call `CommandServer.run_command()` directly
