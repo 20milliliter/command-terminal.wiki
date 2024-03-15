@@ -5,5 +5,4 @@ To use Command-Terminal, follow these steps:
 1. Verify plugin settings 
 2. Create a function which implements a command
 3. Register that command with the `CommandServer`
-4a. Create a `CommandTerminal` control node in your scene
-4b. Call `CommandServer.run_command()` directly
+4. Create a `CommandTerminal` control node in your scene, or call `CommandServer.run_command()` directly
