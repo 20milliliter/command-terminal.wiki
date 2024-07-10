@@ -1,20 +1,100 @@
 The `CommandBuilder` is an included builder for creating `ArgumentGraph`s, which are how the addon internally represents commands.
 
-_**Note**: The naming here is very intentional. While always linear, command structures are not trees, but graphs, due to certain behaviors of branching. More on that in that section._
+> _**Note**: The naming here is very intentional. While always linear, command structures are not trees, but graphs, due to certain behaviors of branching._
+> <br />_More on that in that section._
 
 All of `CommandBuilder`'s methods are a part of one of three groups:
 
 1. Arguments
 2. Branching
-3. Meta
+3. Meta (aka everything else)
+
+## Arguments
 
 For arguments, a method exists for each argument type which adds a new argument of that type to the command.
 All argument types with examples are viewable on the [Arguments](https://github.com/20milliliter/command-terminal/wiki/Arguments) page.
 
 Branching and meta methods will be described here.
 
-### Branching
+## Branching
 
-### Meta
+Branching methods permit encoding branching command paths into commands.
+
+- Use `Branch()` to begin a branch. Subsequent commands append to the current branch.
+- Use `NextBranch()` to finish adding to the current branch, and start the next.
+- Use `EndBranch()` to finish the current branch, and continue.
+
+Adding arguments after a Branch is supported. This is useful for commands which have an "option" in the middle that may change a portion of the command signature, but leave the rest the same.
+
+Nesting Branches is supported, but not recommended. If a command with such complexity is required, [register it in chunks](https://github.com/20milliliter/command-terminal/wiki/Using-CommandBuilder#commands-in-chunks) instead.
+
+## Callback
+
+`Callback()` registers the previous argument as a point where the command is considered "complete", signified by the `Callable` to invoke in response to this command being entered. When executing a command, the `CommandServer` will search the command's `ArgumentGraph` for the most recent fulfilled argument with a provided `Callback()`, and invoke it.
+
+Multiple callbacks can be provided on a single command. Examples include:
+- Multiple commands being registered together for brevity, with a concluding `Branch()` and `Callback()` for each branch.
+- A `Callback()` is registered for command where none of its optional arguments are provided, and a second `Callback()` where they are.
+
+The callback function takes a `Callable` argument, being the `Callable` that the command will invoke, and an optional `CallbackArgumentMapping` object.
+
+**By default, whatever `Callable` is provided to `Callback()` will be invoked with an `Array[String]` of the entire command entered.**
+This is because the addon can not make any reasonable assumptions about which arguments are relevant to a commands implementation.
+
+Providing a `CallbackArgumentMapping` resolves this.
+
+> _**Note**: `CallbackArgumentMapping` is currently a WIP._
+> <br /> _A goal for this addon is to be able to interface directly with game code, without boilerplate helpers. Currently, boilerplate helpers are required._
+> <br /> _The following is description of `CallbackArgumentMapping`'s current features._
+
+`CallbackArgumentMapping` allows you to declare a mapping that the addon can use to adapt entered command arguments into a function signature matching existing game functions.
+
+Currently, this is done with `CallbackArgumentMapping.new(mapping : Array[int])`, where a integer's value represents the *argument index to get*, and a integer's index within `mapping` is *the index to place to* in the Callback invocation. 
+
+Currently, all values provided to Callbacks will be `Strings`. Providing argument types to support automatic `String` parsing is what will complete this feature.
+
+## Optional
+
+`Optional()` signals that all of the arguments after it are optional to the command. This is mostly just to satisfy the lexer.
+> _**Note:** If not using separate `Callback()`s, the singular one must be at or before the `Optional()` call, and must be capable of handling none/any of the optional arguments being provided._
 
 ## Commands in Chunks
+
+Lastly, a slight recommendation on how to register commands.
+
+**The `CommandServer` retains a singular, traversable graph of registered commands.**
+<br/>**`CommandServer.register_command()` is not an append, it is a merge.**
+
+Every multiplayer command (`mp ...`) need not be declared with a single builder and eighty branches.
+
+**Instead, declare every command with a *meaningfully different use*, separately.**
+
+A "single command" may be declared multiple times, outlining different sections of deeper arguments in a clearer form.
+
+```gdscript
+# physics override clear
+CommandServer.register_command(
+	CommandBuilder.new().Literal("physics").Literal("override").Literal("clear").Callback(clear_physics_overrides).Build()
+)
+# physics override (gravity|friction) <value>
+CommandServer.register_command(
+	CommandBuilder.new().Literal("physics").Literal("override")
+		.Branch()
+			.Literal("gravity").Validated("gravity_value", is_valid_float).Callback(set_global_gravity)
+		.NextBranch()
+			.Literal("friction").Validated("friction_value", is_valid_float).Callback(set_global_friction)
+		.EndBranch()
+	.Build()
+)
+# physics override player (gravity|friction) <value>
+CommandServer.register_command(
+	CommandBuilder.new().Literal("physics").Literal("override").Literal("player")
+		.Branch()
+			.Literal("gravity").Validated("gravity_value", is_valid_float).Callback(set_player_gravity)
+		.NextBranch()
+			.Literal("friction").Validated("friction_value", is_valid_float).Callback(set_player_friction)
+		.EndBranch()
+	.Build()
+)
+```
+
