@@ -1,5 +1,5 @@
 # Getting Started
-- [Getting Started](https://github.com/20milliliter/command-terminal/wiki/Getting-Started)
+- [Getting Started](https://github.com/20milliliter/command-terminal/wiki)
 
 # Guides
 - [Using CommandServer](https://github.com/20milliliter/command-terminal/wiki/Using-CommandServer)
