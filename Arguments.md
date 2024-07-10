@@ -18,6 +18,7 @@ CommandBuilder.new()
 .Build()
 ```
 ```gdscript
+var video_player : VideoStreamPlayer = $"VideoStreamPlayer"
 # ui videoplayer (play|stop|loop)
 CommandBuilder.new()
     .Literal("ui").Literal("videoplayer")
@@ -43,30 +44,40 @@ _**Note:** The set of possible keys is not fixed, the Callable may provide any s
 
 ### Examples
 ```gdscript
+var weekday_names : Array[String] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 # time weekday set <day>
 CommandBuilder.new()
-    .Literal("time").Literal("weekday").Literal("set").Key("day", get_weekday_names).Callback(set_weekday)
+    .Literal("time").Literal("weekday").Literal("set").Key("day", func() -> Array[String]: return weekday_names).Callback(set_weekday)
 .Build()
 ```
 ```gdscript
 # object <object_name> destroy
 CommandBuilder.new()
     .Literal("object")
-    .Key("object_name", get_objects_in_scene) # Even if the objects in the scene changes, 
-                                              # this list will always be updated by repeatedly calling get_objects_in_scene()
+        # Even if the objects in the scene changes, 
+        # this list will always be updated by repeatedly calling get_objects_in_scene()
+    .Key("object_name", get_objects_in_scene) 
     .Literal("destroy").Callback(destroy_scene_object)
 .Build()
+
+func get_objects_in_scene() -> Array[String]:
+    var objects : Array[String] = []
+    for object in get_tree().get_nodes_in_group("scene_objects"):
+        objects.append(object.get_name())
+    return objects
 ```
 ```gdscript
 # server players <player_name> (kick|ban)
 CommandBuilder.new()
     .Literal("server").Literal("players")
-    .Key("player_name", get_player_names) # Same here. If get_player_names() doesn't return a player because they quit,
-                                          # the terminal will mirror that update.
+        # Same here. If MultiplayerManager.player_names doesn't contain a
+        # player because they quit, the terminal will mirror that update.
+    .Key("player_name", MultiplayerManager.get.bind("player_names")) 
+        # Note: binding get() is "cleaner" than a lambda but definitely slower.
         .Branch()
-            .Literal("kick").Callback(kick_player)
+            .Literal("kick").Callback(MultiplayerManager.kick_player)
         .NextBranch()
-            .Literal("ban").Callback(ban_player)
+            .Literal("ban").Callback(MultiplayerManager.ban_player)
         .EndBranch()
 .Build()
 ```
