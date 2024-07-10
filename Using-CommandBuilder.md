@@ -1,7 +1,12 @@
 The `CommandBuilder` is an included builder for creating `ArgumentGraph`s, which are how the addon internally represents commands.
 
 > _**Note**: The naming here is very intentional. While always linear, command structures are not trees, but graphs, due to certain behaviors of branching._
-> <br />_More on that in that section._
+> <br/>_More on that in that section._
+
+> _**Note**: It is very possible to build an invalid/contradictory/unparseable command with the builder._
+> <br/>_A feature to warn the user when this is occuring is planned but not yet implemented._
+> <br/>_However, from my testing/analysis, encountering this pretty much requires an obtusely declared command._
+> <br/>_If you run into lexing issues, it may be a sign you need to reorganize your command declaration. Feel free to ask me to be sure._
 
 All of `CommandBuilder`'s methods are a part of one of three groups:
 
@@ -44,8 +49,8 @@ This is because the addon can not make any reasonable assumptions about which ar
 Providing a `CallbackArgumentMapping` resolves this.
 
 > _**Note**: `CallbackArgumentMapping` is currently a WIP._
-> <br /> _A goal for this addon is to be able to interface directly with game code, without boilerplate helpers. Currently, boilerplate helpers are required._
-> <br /> _The following is description of `CallbackArgumentMapping`'s current features._
+> <br/> _A goal for this addon is to be able to interface directly with game code, without boilerplate helpers. Currently, boilerplate helpers are required._
+> <br/> _The following is description of `CallbackArgumentMapping`'s current features._
 
 `CallbackArgumentMapping` allows you to declare a mapping that the addon can use to adapt entered command arguments into a function signature matching existing game functions.
 
